@@ -23,6 +23,21 @@ Rust言語を用いて、典型的な執行アルゴリズムである **VWAP (V
 
 ### 1. リポジトリのクローン
 ```bash
-git clone [https://github.com/TomoakiHOJO/vwap_vs_pov.git](https://github.com/TomoakiHOJO/vwap_vs_pov.git)
+git clone https://github.com/TomoakiHOJO/vwap_vs_pov.git
 cd vwap_vs_pov
 cargo run
+
+## 主要なパラメータと変数の説明
+
+シミュレーション内で使用している主要な変数は、以下の経済・市場要因をモデル化しています。
+
+### 市場環境 (Market Environment)
+- `total_minutes`: 取引時間（300分 = 5時間）。
+- `historical_curve`: 過去の平均的な出来高推移。朝場と引けに出来高が多い「U字型」を仮定。
+- `volatility_shock`: **シナリオの核心部分**。`t > 200`（後半）においてボラティリティを増幅させ、市場の急変を表現する係数。
+- `current_vol_trend`: 市場のトレンド成分。後半に急激に上昇させることで「ニュースによる出来高急増」を再現。
+
+### 戦略パラメータ (Strategy Parameters)
+- `target_shares`: 市場全体の出来高の **5%** を取得目標とする（VWAP戦略の基準）。
+- `ideal_qty_pov`: その瞬間の出来高の **5%**（POV戦略の参加率）。
+- `round_lot`: 単元株（100株）。現実の市場と同様、100株単位でのみ発注可能とする制約。
