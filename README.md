@@ -26,6 +26,7 @@ Rust言語を用いて、典型的な執行アルゴリズムである **VWAP (V
 git clone https://github.com/TomoakiHOJO/vwap_vs_pov.git
 cd vwap_vs_pov
 cargo run
+```bash
 
 ## 主要なパラメータと変数の説明
 
