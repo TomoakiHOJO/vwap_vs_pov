@@ -21,7 +21,8 @@ Rust言語を用いて、典型的な執行アルゴリズムである **VWAP (V
 
 ## セットアップと実行方法
 
-### 1. プロジェクトの作成
+### 1. リポジトリのクローン
 ```bash
-cargo new execution_sim
-cd execution_sim
+git clone [https://github.com/TomoakiHOJO/vwap_vs_pov.git](https://github.com/TomoakiHOJO/vwap_vs_pov.git)
+cd vwap_vs_pov
+cargo run
