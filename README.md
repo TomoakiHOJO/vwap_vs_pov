@@ -1,15 +1,12 @@
 # Execution Algorithm Simulator: VWAP vs POV
 
-(経済工学II レポート課題: アルゴリズム取引戦略の比較検証)
+Rust言語を用いて、典型的な執行アルゴリズムである **VWAP** 戦略と **POV** 戦略の挙動をシミュレーションし、そのパフォーマンス特性を比較・検証しました。
 
-本リポジトリは、東京大学工学部「経済工学II」の第3回レポート課題に関連する実証分析コードを含んでいます。
-Rust言語を用いて、典型的な執行アルゴリズムである **VWAP (Volume Weighted Average Price)** 戦略と **POV (Percentage of Volume)** 戦略の挙動をシミュレーションし、そのパフォーマンス特性を比較・検証しました。
-
-## プロジェクトの概要 (Overview)
+## プロジェクトの概要
 
 過去の統計データと当日の市場状況が乖離した（予測が外れた）シナリオにおいて、どちらの戦略がよりベンチマーク（市場VWAP）への追従性が高いかを検証するモンテカルロ・シミュレータです。
 
-単純なランダムウォークではなく、市場の微細構造（Market Microstructure）やトレンド成分を考慮した確率モデルを採用しています。
+単純なランダムウォークではなく、市場の微細構造やトレンド成分を考慮した確率モデルを採用しています。
 
 ## 検証シナリオ: "The Afternoon Spike"
 
@@ -26,25 +23,25 @@ Rust言語を用いて、典型的な執行アルゴリズムである **VWAP (V
 
 
 
-## シミュレーションモデル詳細 (Model Details)
+## シミュレーションモデル詳細
 
 本シミュレーションでは、現実の市場乖離を再現するため、以下の制約を導入しています。
 
-* **時系列相関 (Autocorrelation):**
+* **時系列相関:**
 出来高はホワイトノイズではなく、マルコフ連鎖的なトレンド成分を持つモデルで生成（ボラティリティ・クラスタリングの再現）。
-* **単元株制約 (Round Lot):**
+* **単元株制約:**
 100株単位でのみ発注可能。端数処理によるトラッキングエラーを発生させる。
-* **スプレッドコスト (Spread Cost):**
+* **スプレッドコスト:**
 ベンチマークは仲値 (Mid Price) とするが、実際の購入は最良気配値 (Ask Price) で行う。これにより、理論値と実効値の不可避な乖離を評価する。
 
 ## 動作要件 (Requirements)
 
 * Rust (cargo) 環境
-* Tested on: `rustc 1.xx.x`
+* Tested on: `rustc 1.92.0`
 
 
 * Dependencies
-* `rand = "0.8"`
+* `rand = "0.9.2"`
 
 
 
@@ -68,19 +65,15 @@ cargo run --release
 ## 実行結果の例 (Output Example)
 
 ```text
-=== Simulation: Round Lot & Spread Constrained ===
-Benchmark (Mid VWAP): 1024.50
+Benchmark (Mid VWAP): 995.77
 --------------------------------------------------
 VWAP Strategy (Predictive)
-  Avg Price: 1018.30
-  Diff:      -6.20
-  -> Result: Failed to capture the afternoon volume spike.
+  Avg Price: 1001.06
+  Diff:      5.29
 --------------------------------------------------
 POV Strategy (Adaptive)
-  Avg Price: 1024.55
-  Diff:      +0.05
-  -> Result: Successfully tracked the benchmark despite the spike.
+  Avg Price: 996.27
+  Diff:      0.51
 --------------------------------------------------
-Note: POV Diff is not 0.00 due to round-lot constraints and spread.
 
 ```
